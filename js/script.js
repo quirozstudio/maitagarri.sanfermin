@@ -58,8 +58,12 @@ const allergenLabels = {
   "Frutos secos": { es: "Frutos secos", en: "Nuts", fr: "Fruits secs", eu: "Fruitu lehorrak", ca: "Fruits secs", it: "Frutta secca", de: "Schalenfrüchte", ko: "견과류" },
   Pescado: { es: "Pescado", en: "Fish", fr: "Poisson", eu: "Arraina", ca: "Peix", it: "Pesce", de: "Fisch", ko: "생선" },
   Marisco: { es: "Marisco", en: "Shellfish", fr: "Crustacés", eu: "Itsaskia", ca: "Marisc", it: "Crostacei", de: "Krebstiere", ko: "갑각류" },
+  "Crustáceos": { es: "Crustáceos", en: "Crustaceans", fr: "Crustacés", eu: "Krustazeoak", ca: "Crustacis", it: "Crostacei", de: "Krebstiere", ko: "갑각류" },
   Moluscos: { es: "Moluscos", en: "Molluscs", fr: "Mollusques", eu: "Moluskuak", ca: "Mol·luscs", it: "Molluschi", de: "Weichtiere", ko: "연체류" },
+  Apio: { es: "Apio", en: "Celery", fr: "Céleri", eu: "Apioa", ca: "Api", it: "Sedano", de: "Sellerie", ko: "셀러리" },
   Sulfitos: { es: "Sulfitos", en: "Sulphites", fr: "Sulfites", eu: "Sulfitoak", ca: "Sulfits", it: "Solfiti", de: "Sulfite", ko: "아황산염" },
+  "Frutos de cáscara": { es: "Frutos de cáscara", en: "Nuts", fr: "Fruits à coque", eu: "Fruitu lehorren fruituak", ca: "Fruits de closca", it: "Frutta a guscio", de: "Schalenfrüchte", ko: "견과류" },
+  "Sin alérgenos": { es: "Sin alérgenos", en: "No allergens", fr: "Sans allergènes", eu: "Alergenorik gabe", ca: "Sense al·lèrgens", it: "Senza allergeni", de: "Keine Allergene", ko: "알레르기 유발 성분 없음" },
   Mostaza: { es: "Mostaza", en: "Mustard", fr: "Moutarde", eu: "Mostaza", ca: "Mostassa", it: "Senape", de: "Senf", ko: "겨자" },
   Sésamo: { es: "Sésamo", en: "Sesame", fr: "Sésame", eu: "Sesamoa", ca: "Sèsam", it: "Sesamo", de: "Sesam", ko: "참깨" },
   Soja: { es: "Soja", en: "Soy", fr: "Soja", eu: "Soja", ca: "Soja", it: "Soia", de: "Soja", ko: "대두" }
@@ -91,6 +95,37 @@ const dishAllergens = {
   "Cuajada de leche de oveja": ["Lácteos", "Frutos secos"],
   "Helado": ["Lácteos"]
 };
+
+Object.assign(dishAllergens, {
+  "carta-racion-pimiento": ["Sin alérgenos"],
+  "carta-tomate-autor": ["Sin alérgenos"],
+  "carta-ensalada-escarola": ["Pescado", "Lácteos", "Frutos de cáscara", "Sulfitos"],
+  "carta-ensalada-cabra": ["Lácteos", "Frutos de cáscara", "Sulfitos"],
+  "carta-jamon-iberico": ["Sin alérgenos"],
+  "carta-chistorra": ["Sulfitos"],
+  "carta-pochas": ["Sin alérgenos"],
+  "carta-itsaso-garbia": ["Pescado", "Apio"],
+  "carta-pulpo": ["Moluscos"],
+  "carta-vieiras": ["Moluscos"],
+  "carta-tortilla-bacalao": ["Huevo", "Pescado"],
+  "carta-paella": ["Crustáceos", "Moluscos", "Pescado", "Apio"],
+  "carta-chuleton": ["Sin alérgenos"],
+  "carta-solomillo": ["Lácteos"],
+  "carta-entrecot": ["Sin alérgenos"],
+  "carta-carrilleras": ["Gluten", "Apio", "Sulfitos"],
+  "carta-toro": ["Gluten", "Apio", "Sulfitos"],
+  "carta-lagarto": ["Sulfitos"],
+  "carta-bacalao": ["Pescado"],
+  "carta-lubina": ["Pescado"],
+  "carta-sepia": ["Moluscos"],
+  "carta-tabla-mar": ["Crustáceos", "Moluscos"],
+  "carta-tarta-chocolate": ["Gluten", "Huevo", "Lácteos", "Soja"],
+  "carta-tarta-queso": ["Gluten", "Huevo", "Lácteos"],
+  "carta-tiramisu": ["Gluten", "Huevo", "Lácteos"],
+  "carta-queso-idiazabal": ["Lácteos", "Frutos de cáscara"],
+  "carta-goxua": ["Gluten", "Huevo", "Lácteos"],
+  "carta-sable": ["Gluten", "Huevo", "Lácteos"]
+});
 
 const menuDetails = {
   "Chuletón premium": {
@@ -236,6 +271,37 @@ const menuDetails = {
     price: "5"
   }
 };
+
+Object.assign(menuDetails, {
+  "carta-racion-pimiento": { detail: "Pimiento asado a la leña.", price: "14,00 €" },
+  "carta-tomate-autor": { detail: "Con queso burrata, rúcula y aceite de albahaca.", price: "15,00 €" },
+  "carta-ensalada-escarola": { detail: "Con bacalao confitado, espuma de queso Idiazabal, nueces, granada y vinagreta de pacharán.", price: "18,00 €" },
+  "carta-ensalada-cabra": { detail: "Con remolacha asada, nueces caramelizadas, pasas y mermelada de tomate.", price: "18,00 €" },
+  "carta-jamon-iberico": { detail: "Ración de jamón ibérico de 100 g.", price: "28,00 €" },
+  "carta-chistorra": { detail: "Ración de chistorra de Arbizu.", price: "14,80 €" },
+  "carta-pochas": { detail: "Pochas al estilo navarro.", price: "14,00 €" },
+  "carta-itsaso-garbia": { detail: "Servido con kokotxas de merluza confitadas, brunoise de verduras y unas gotas de aceite de piparra.", price: "17,00 €" },
+  "carta-pulpo": { detail: "Con patatas panaderas.", price: "26,00 €" },
+  "carta-vieiras": { detail: "Vieiras del Pacífico a la plancha.", price: "17,00 €" },
+  "carta-tortilla-bacalao": { detail: "Tortilla de bacalao.", price: "16,00 €" },
+  "carta-paella": { detail: "Paella de marisco.", price: "21,70 €" },
+  "carta-chuleton": { detail: "Maduración de 21 días · al peso.", price: "65,00 €/kg" },
+  "carta-solomillo": { detail: "Con parmentier de foie.", price: "35,00 €" },
+  "carta-entrecot": { detail: "Entrecot ahumado a la parrilla.", price: "23,50 €" },
+  "carta-carrilleras": { detail: "Carrilleras melosas cocinadas lentamente.", price: "22,50 €" },
+  "carta-toro": { detail: "Estofado de toro cocinado a fuego lento.", price: "22,50 €" },
+  "carta-lagarto": { detail: "Con chimichurri.", price: "22,00 €" },
+  "carta-bacalao": { detail: "Bacalao cocinado a baja temperatura.", price: "21,80 €" },
+  "carta-lubina": { detail: "Con patatas panaderas.", price: "21,00 €" },
+  "carta-sepia": { detail: "Sepia cocinada a la plancha.", price: "21,00 €" },
+  "carta-tabla-mar": { detail: "Gambón, cigalas, navajas, vieiras, almejas, pulpo, bogavante y buey de mar · mínimo y precio de dos personas.", price: "150,00 €" },
+  "carta-tarta-chocolate": { detail: "Tarta de chocolate.", price: "8,00 €" },
+  "carta-tarta-queso": { detail: "Tarta de queso crema horneada.", price: "8,00 €" },
+  "carta-tiramisu": { detail: "Tiramisú de café.", price: "7,60 €" },
+  "carta-queso-idiazabal": { detail: "Con membrillo y nueces.", price: "7,50 €" },
+  "carta-goxua": { detail: "Goxua.", price: "7,70 €" },
+  "carta-sable": { detail: "Sablé de mango y coco.", price: "7,00 €" }
+});
 
 const dishInfo = {
   "Chistorra de Arbizu": {
@@ -587,7 +653,7 @@ const applyMenuDetails = () => {
     if (!element.matches("li") && detail.price && !element.querySelector(".dish-price")) {
       const price = document.createElement("span");
       price.className = "dish-price";
-      price.textContent = `${detail.price}€`;
+      price.textContent = detail.price.includes("€") ? detail.price : `${detail.price}€`;
       element.appendChild(price);
     }
   });
@@ -824,16 +890,16 @@ const showPanel = (panelName, shouldScroll = true) => {
 };
 
 const orderCartaSections = () => {
-  const worldSection = document.querySelector("#mundo");
   const meatSection = document.querySelector("#carnes");
+  const seaSection = document.querySelector("#mar");
 
-  if (worldSection && meatSection) {
-    worldSection.insertAdjacentElement("afterend", meatSection);
+  if (meatSection && seaSection) {
+    meatSection.insertAdjacentElement("afterend", seaSection);
   }
 };
 
 const numberCartaDishes = () => {
-  const sections = ["#entrantes", "#mundo", "#carnes", "#mar", "#postres"];
+  const sections = ["#entrantes", "#carnes", "#mar", "#postres"];
   let number = 1;
 
   sections.forEach((selector) => {
